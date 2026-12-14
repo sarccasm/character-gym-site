@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHARACTER GYM — фітнес-клуб у Чернівцях</title>
+  <meta name="description" content="CHARACTER GYM — сучасний фітнес-клуб у Чернівцях. Зал, тренування з тренером, індивідуальні програми.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0e0e11;
+      --bg-2: #17171c;
+      --line: rgba(255,255,255,.10);
+      --text: #ffffff;
+      --muted: #b9b9c4;
+      --accent: #9b4dff;
+      --accent-2: #c79bff;
+      --radius: 14px;
+      --wrap: 1200px;
+      --head: "Oswald", "Manrope", system-ui, sans-serif;
+      --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 17px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .wrap { width: min(var(--wrap), calc(100% - 40px)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--head); text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; margin: 0; font-weight: 700; }
+    h1 { font-size: clamp(44px, 8vw, 96px); }
+    h2 { font-size: clamp(34px, 5vw, 56px); }
+    h3 { font-size: 24px; }
+    p { margin: 0; }
+    .eyebrow { font-family: var(--head); text-transform: uppercase; letter-spacing: .18em; color: var(--accent-2); font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+    .section { padding: clamp(72px, 10vw, 128px) 0; }
+    .section-head { display: grid; gap: 14px; margin-bottom: 48px; max-width: 720px; }
+    .section-head p { color: var(--muted); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 14px 26px; border-radius: 999px;
+      font-family: var(--body); font-weight: 700; font-size: 16px; text-decoration: none;
+      border: 2px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #b274ff; transform: translateY(-2px); }
+    .btn-ghost { border-color: rgba(255,255,255,.5); color: #fff; background: transparent; }
+    .btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 3px; }
+
+    /* Header */
+    .header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(14,14,17,.86); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 76px; }
+    .logo { text-decoration: none; display: flex; flex-direction: column; line-height: 1; }
+    .logo-main { font-family: var(--head); font-weight: 700; font-size: 26px; letter-spacing: .08em; }
+    .logo-sub { font-family: var(--head); font-size: 11px; letter-spacing: .5em; color: var(--accent-2); margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--accent); }
+    .nav { display: flex; gap: 28px; }
+    .nav a { text-decoration: none; font-size: 15px; font-weight: 600; color: var(--muted); transition: color .2s; }
+    .nav a:hover { color: #fff; }
+    .header-actions { display: flex; align-items: center; gap: 16px; }
+    .header-phone { font-weight: 700; text-decoration: none; font-size: 15px; white-space: nowrap; }
+    .menu-toggle { display: none; background: none; border: 1px solid var(--line); color: #fff; border-radius: 10px; width: 46px; height: 46px; cursor: pointer; }
+    .menu-toggle span { display: block; width: 20px; height: 2px; background: #fff; margin: 4px auto; }
+
+    /* Hero */
+    .hero { position: relative; min-height: min(92vh, 860px); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; }
+    .hero-media { position: absolute; inset: 0; z-index: -2; }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14,14,17,.25) 0%, rgba(14,14,17,.55) 55%, rgba(14,14,17,.96) 100%); }
+    .hero-content { padding: 120px 0 88px; display: grid; gap: 22px; max-width: 880px; }
+    .hero-sub { font-size: clamp(18px, 2vw, 22px); color: #e6e6ee; max-width: 620px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+    .hero h1 span { color: var(--accent-2); display: block; }
+
+    /* Zones */
+    .zones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .zone { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .zone img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .zone-body { padding: 24px; display: grid; gap: 10px; }
+    .zone-body p { color: var(--muted); font-size: 16px; }
+
+    /* Formats */
+    .formats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .format { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: grid; gap: 14px; align-content: start; }
+    .format .num { font-family: var(--head); font-size: 48px; color: var(--accent); line-height: 1; }
+    .format p { color: var(--muted); font-size: 16px; }
+    .format .for { border-top: 1px solid var(--line); padding-top: 14px; font-size: 15px; color: #fff; }
+    .format .for strong { color: var(--accent-2); font-weight: 700; }
+
+    /* Subscriptions */
+    .pick { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; align-items: center; background: linear-gradient(135deg, #1d1530 0%, #17171c 60%); border: 1px solid rgba(155,77,255,.35); border-radius: 20px; padding: clamp(28px, 5vw, 56px); }
+    .pick p { color: var(--muted); }
+    .pick-actions { display: grid; gap: 14px; }
+    .pick-note { font-size: 15px; color: var(--muted); }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .gallery button { all: unset; cursor: zoom-in; display: block; border-radius: var(--radius); overflow: hidden; position: relative; }
+    .gallery img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; transition: transform .6s ease; }
+    .gallery button:hover img { transform: scale(1.03); }
+    .gallery button::after { content: "Збільшити"; position: absolute; right: 16px; bottom: 16px; background: rgba(14,14,17,.8); color: #fff; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; }
+    .gallery button:focus-visible { outline: 3px solid var(--accent-2); outline-offset: 4px; }
+    .gallery-hint { margin-top: 20px; color: var(--muted); font-size: 15px; }
+
+    dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; }
+    dialog.lightbox::backdrop { background: rgba(5,5,8,.9); }
+    .lightbox-inner { position: fixed; inset: 0; display: grid; place-items: center; padding: 24px; }
+    .lightbox img { max-height: 88vh; max-width: min(92vw, 720px); border-radius: var(--radius); object-fit: contain; }
+    .lightbox-close { position: fixed; top: 18px; right: 18px; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4); background: rgba(14,14,17,.7); color: #fff; font-size: 26px; cursor: pointer; }
+
+    /* LuckyFit */
+    .lucky { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: clamp(24px, 4vw, 40px); }
+    .lucky-badge { width: 84px; height: 84px; border-radius: 22px; background: #1f1f26; border: 1px solid var(--line); display: grid; place-items: center; font-family: var(--head); font-size: 22px; color: var(--accent-2); }
+    .lucky p { color: var(--muted); margin-top: 8px; }
+    .lucky small { display: block; margin-top: 10px; color: #8d8d99; font-size: 14px; }
+
+    /* Start */
+    .start { text-align: center; background: radial-gradient(ellipse at 50% 0%, rgba(155,77,255,.18), transparent 60%), var(--bg); }
+    .start h2 { max-width: 900px; margin-inline: auto; }
+    .start p { color: var(--muted); margin: 18px auto 34px; max-width: 560px; }
+    .start-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+
+    /* Contacts */
+    .contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: grid; gap: 14px; align-content: start; }
+    .card dt { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent-2); font-weight: 700; }
+    .card dd { margin: 0; font-size: 19px; }
+    .card dl { margin: 0; display: grid; gap: 18px; }
+    .card a.big { font-family: var(--head); font-size: clamp(26px, 3vw, 34px); text-decoration: none; letter-spacing: .02em; }
+    .card a.big:hover { color: var(--accent-2); }
+    .card .btn { justify-self: start; }
+
+    /* Footer */
+    .footer { border-top: 1px solid var(--line); padding: 48px 0 110px; color: var(--muted); font-size: 15px; }
+    .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 28px; }
+    .footer .logo-main { color: #fff; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: #fff; }
+
+    /* Mobile call bar */
+    .mobile-bar { display: none; }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .header-phone { display: none; }
+      .menu-toggle { display: block; }
+      .nav.open { display: flex; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 20px 20px; }
+      .nav.open a { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; color: #fff; }
+      .zones, .formats { grid-template-columns: 1fr 1fr; }
+      .lucky { grid-template-columns: auto 1fr; }
+      .lucky .btn { grid-column: 1 / -1; justify-self: start; }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: 84px; font-size: 16px; }
+      .header-actions .btn { display: none; }
+      .zones, .formats, .gallery, .contacts, .pick { grid-template-columns: 1fr; }
+      .gallery img { min-height: 360px; }
+      .lucky { grid-template-columns: 1fr; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .mobile-bar {
+        position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60;
+        display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+        background: rgba(23,23,28,.95); backdrop-filter: blur(12px);
+        border: 1px solid var(--line); border-radius: 18px; padding: 10px;
+        box-shadow: 0 10px 30px rgba(0,0,0,.4);
+      }
+      .mobile-bar .btn { min-height: 50px; padding: 12px 14px; font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#top" aria-label="CHARACTER GYM — на початок">
+        <span class="logo-main">CHARACTER</span>
+        <span class="logo-sub">GYM</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Головна навігація">
+        <a href="#prostir">Зал</a>
+        <a href="#formaty">Формати</a>
+        <a href="#abonementy">Абонементи</a>
+        <a href="#galereya">Галерея</a>
+        <a href="#luckyfit">LuckyFit</a>
+        <a href="#kontakty">Контакти</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:+380636777550">063 677 7550</a>
+        <a class="btn btn-primary" href="#start">Хочу тренуватися</a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Відкрити меню" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 2. Перший екран -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media">
+        <img src="img/hero.jpg" alt="Зал CHARACTER GYM з фіолетовою підсвіткою та силовими тренажерами" fetchpriority="high">
+      </div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Фітнес-клуб · Чернівці</p>
+        <h1 id="hero-title">Формуй силу.<span>Загартовуй характер.</span></h1>
+        <p class="hero-sub">Сучасний фітнес-клуб на проспекті Незалежності. Зал для самостійних тренувань і тренер, який допоможе почати без зайвих питань.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#abonementy">Дізнатися про абонементи</a>
+          <a class="btn btn-ghost" href="#prostir">Переглянути зал</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Простір для тренувань -->
+    <section class="section" id="prostir" aria-labelledby="prostir-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Простір</p>
+          <h2 id="prostir-title">Зал, де видно результат</h2>
+          <p>Темний зал з яскравою підсвіткою, вільні ваги, тренажери й кардіо. Усе в одному місці — без черг за кожним снарядом.</p>
+        </div>
+        <div class="zones">
+          <article class="zone reveal">
+            <img src="img/cardio.jpg" alt="Доріжки для бігу в залі CHARACTER GYM" loading="lazy">
+            <div class="zone-body">
+              <h3>Кардіо</h3>
+              <p>Доріжки та кардіотренажери для розминки, витривалості та тренувань на серце.</p>
+            </div>
+          </article>
+          <article class="zone reveal">
+            <img src="img/strength.jpg" alt="Лавки й тренажери для силових вправ" loading="lazy">
+            <div class="zone-body">
+              <h3>Силова зона</h3>
+              <p>Лавки, гантелі та силові тренажери для базових вправ і прогресу в вазі.</p>
+            </div>
+          </article>
+          <article class="zone reveal">
+            <img src="img/functional.jpg" alt="Канати для функціональних тренувань у залі" loading="lazy">
+            <div class="zone-body">
+              <h3>Функціональні тренування</h3>
+              <p>Канати та робота з власною вагою, щоб розвивати витривалість і координацію.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Формати тренувань -->
+    <section class="section" id="formaty" aria-labelledby="formaty-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Формати</p>
+          <h2 id="formaty-title">Як тренуватися саме тобі</h2>
+          <p>Обери формат, який відповідає досвіду й ритму. Підказати можна в Direct або за телефоном.</p>
+        </div>
+        <div class="formats">
+          <article class="format reveal">
+            <span class="num">01</span>
+            <h3>Самостійні тренування</h3>
+            <p>Приходиш у зручний час і працюєш за власною програмою в залі з усім потрібним обладнанням.</p>
+            <p class="for"><strong>Кому підійде:</strong> тим, хто вже знає, що робити, і любить тренуватися у власному ритмі.</p>
+          </article>
+          <article class="format reveal">
+            <span class="num">02</span>
+            <h3>Індивідуальна програма</h3>
+            <p>Тренер допомагає підібрати навантаження, вправи та темп під твою ціль і рівень підготовки.</p>
+            <p class="for"><strong>Кому підійде:</strong> тим, хто починає з нуля, повертається після перерви або хоче системного плану.</p>
+          </article>
+          <article class="format reveal">
+            <span class="num">03</span>
+            <h3>Тренування з тренером</h3>
+            <p>Персональна робота з тренером: контроль техніки, підтримка та коригування процесу.</p>
+            <p class="for"><strong>Кому підійде:</strong> тим, кому важливі контроль техніки, мотивація і чіткий результат.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Абонементи -->
+    <section class="section" id="abonementy" aria-labelledby="abon-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="pick reveal">
+          <div>
+            <p class="eyebrow">Абонементи</p>
+            <h2 id="abon-title">Підберемо формат під твій ритм</h2>
+            <p style="margin-top:16px">Актуальні ціни та умови краще уточнити напряму. Розповімо про варіанти абонементів, розкладу й тренувань і допоможемо обрати найзручніший.</p>
+          </div>
+          <div class="pick-actions">
+            <a class="btn btn-primary" href="tel:+380636777550">Зателефонувати: 063 677 7550</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">Написати в Instagram</a>
+            <p class="pick-note">Пишемо в Direct і відповідаємо в робочий час клубу.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Галерея -->
+    <section class="section" id="galereya" aria-labelledby="gallery-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Галерея</p>
+          <h2 id="gallery-title">Атмосфера клубу</h2>
+          <p>Фото з залу CHARACTER GYM. Натисни на зображення, щоб переглянути його ближче.</p>
+        </div>
+        <div class="gallery reveal">
+          <button type="button" data-full="img/floor.jpg" data-alt="Гантелі та лавки у фіолетовій підсвітці залу">
+            <img src="img/floor.jpg" alt="Гантелі та лавки у фіолетовій підсвітці залу" loading="lazy">
+          </button>
+          <button type="button" data-full="img/gallery-trainer.jpg" data-alt="Тренування на турніку з тренером CHARACTER GYM">
+            <img src="img/gallery-trainer.jpg" alt="Тренування на турніку з тренером CHARACTER GYM" loading="lazy">
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LuckyFit -->
+    <section class="section" id="luckyfit" aria-labelledby="lucky-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="lucky reveal">
+          <div class="lucky-badge" aria-hidden="true">LF</div>
+          <div>
+            <p class="eyebrow" style="margin-bottom:6px">Застосунок</p>
+            <h2 id="lucky-title" style="font-size:clamp(28px,4vw,40px)">LuckyFit для iPhone</h2>
+            <p>Окремий застосунок для iPhone, який можна встановити з App Store. Це не продукт CHARACTER GYM.</p>
+            <small>Функції застосунку уточнюй в самому застосунку.</small>
+          </div>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/luckyfit/id1242118177" target="_blank" rel="noopener">Завантажити в App Store</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Початок тренувань -->
+    <section class="section start" id="start" aria-labelledby="start-title">
+      <div class="wrap reveal">
+        <p class="eyebrow">Перший крок</p>
+        <h2 id="start-title">Твій наступний крок починається тут</h2>
+        <p>Напиши або подзвони, розкажемо про клуб, розклад і підберемо, з чого почати.</p>
+        <div class="start-actions">
+          <a class="btn btn-primary" href="tel:+380636777550">Зателефонувати</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">Написати в Instagram</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Контакти -->
+    <section class="section" id="kontakty" aria-labelledby="contacts-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow">Контакти</p>
+          <h2 id="contacts-title">Приходь у зал</h2>
+        </div>
+        <div class="contacts">
+          <div class="card reveal">
+            <dl>
+              <div>
+                <dt>Телефон</dt>
+                <dd><a class="big" href="tel:+380636777550">063 677 7550</a></dd>
+              </div>
+              <div>
+                <dt>Адреса</dt>
+                <dd>проспект Незалежності, 116а<br>Чернівці, 58000</dd>
+              </div>
+              <div>
+                <dt>Графік роботи</dt>
+                <dd>Пн–Сб: 07:00–22:00<br>Нд: 10:00–20:00</dd>
+              </div>
+            </dl>
+            <a class="btn btn-primary" href="https://maps.app.goo.gl/P7SZmRrFfmGvyddVA?g_st=ac" target="_blank" rel="noopener">Прокласти маршрут</a>
+          </div>
+          <div class="card reveal">
+            <dl>
+              <div>
+                <dt>Instagram</dt>
+                <dd><a class="big" href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">@charactergym.ua</a></dd>
+              </div>
+              <div>
+                <dt>Запис на тренування</dt>
+                <dd>Пиши в Direct в Instagram або дзвони — підкажемо доступний час.</dd>
+              </div>
+            </dl>
+            <a class="btn btn-ghost" href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">Відкрити Instagram</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 11. Футер -->
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div>
+        <a class="logo" href="#top" aria-label="CHARACTER GYM — на початок">
+          <span class="logo-main">CHARACTER</span>
+          <span class="logo-sub">GYM</span>
+        </a>
+        <p style="margin-top:14px">Фітнес-клуб у Чернівцях · проспект Незалежності, 116а</p>
+      </div>
+      <div class="footer-links">
+        <a href="tel:+380636777550">063 677 7550</a>
+        <a href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://maps.app.goo.gl/P7SZmRrFfmGvyddVA?g_st=ac" target="_blank" rel="noopener">Google Maps</a>
+        <a href="https://apps.apple.com/us/app/luckyfit/id1242118177" target="_blank" rel="noopener">LuckyFit</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Мобільна закріплена панель зв'язку -->
+  <nav class="mobile-bar" aria-label="Швидкий зв'язок">
+    <a class="btn btn-primary" href="tel:+380636777550">Зателефонувати</a>
+    <a class="btn btn-ghost" href="https://www.instagram.com/charactergym.ua/" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+
+  <!-- Перегляд фото зі збільшенням -->
+  <dialog class="lightbox" id="lightbox" aria-label="Перегляд фото">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Закрити">×</button>
+    <div class="lightbox-inner" id="lightboxInner">
+      <img id="lightboxImg" src="" alt="">
+    </div>
+  </dialog>
+
+  <script>
+    // Мобільне меню
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('nav');
+    toggle.addEventListener('click', () => {
+      const open = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Поява блоків при прокрутці
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = document.querySelectorAll('.reveal');
+    if (reduce || !('IntersectionObserver' in window)) {
+      items.forEach(el => el.classList.add('is-visible'));
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(el => io.observe(el));
+    }
+
+    // Лайтбокс
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('.gallery button[data-full]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        lbImg.src = btn.dataset.full;
+        lbImg.alt = btn.dataset.alt;
+        lb.showModal();
+      });
+    });
+    document.getElementById('lightboxClose').addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb || e.target.id === 'lightboxInner') lb.close(); });
+  </script>
+</body>
+</html>
